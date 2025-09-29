@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Images</title>
+    <style>
+        body {
+            background: #ffffff;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .scroll-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .gallery {
+            display: flex;
+            gap: 30px;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .gallery img {
+            width: 480px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-container">
+        <div class="gallery" id="gallery">
+            <img src="images/Apollo.jpg" alt="Apollo">
+            <img src="images/Arcaea_Background1.jpg" alt="Arcaea Background">
+            <img src="images/Blender_Mushroom.png" alt="Blender Mushroom">
+            <img src="images/Infalsus.jpg" alt="Infalsus">
+            <img src="images/Refiction-O.jpg" alt="Refiction-O">
+            <!-- Nhân đôi gallery để tạo hiệu ứng nối liền -->
+            <img src="images/Apollo.jpg" alt="Apollo">
+            <img src="images/Arcaea_Background1.jpg" alt="Arcaea Background">
+            <img src="images/Blender_Mushroom.png" alt="Blender Mushroom">
+            <img src="images/Infalsus.jpg" alt="Infalsus">
+            <img src="images/Refiction-O.jpg" alt="Refiction-O">
+        </div>
+    </div>
+    <script>
+        const gallery = document.getElementById('gallery');
+        const container = document.querySelector('.scroll-container');
+        let galleryWidth = 0;
+        let singleGalleryWidth = 0;
+        let containerWidth = 0;
+        let x = 0;
+        const speed = 2; // px per frame
+        function updateWidths() {
+            // Tính chiều rộng của 1 gallery (5 ảnh)
+            const imgs = gallery.querySelectorAll('img');
+            singleGalleryWidth = 0;
+            for (let i = 0; i < 5; i++) {
+                singleGalleryWidth += imgs[i].offsetWidth + 30; // 30px gap
+            }
+            singleGalleryWidth -= 30; // bỏ gap cuối
+            galleryWidth = gallery.offsetWidth;
+            containerWidth = container.offsetWidth;
+        }
+        function animate() {
+            x -= speed;
+            // Khi trượt hết 1 gallery, reset về đầu
+            if (-x >= singleGalleryWidth) {
+                x = 0;
+            }
+            gallery.style.left = x + 'px';
+            requestAnimationFrame(animate);
+        }
+        window.addEventListener('resize', updateWidths);
+        updateWidths();
+        animate();
+    </script>
+</body>
+</html>
