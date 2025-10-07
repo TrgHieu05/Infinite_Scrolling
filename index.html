@@ -4,87 +4,211 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Animated Images</title>
+    <!-- Google Font: Jua -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
     <style>
+        /* Local fallback if you place Jua-Regular.ttf into /fonts */
+        @font-face {
+            font-family: 'Jua';
+            src: url('fonts/Jua-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
         body {
             background: #ffffff;
-            color: #fff;
-            font-family: Arial, sans-serif;
+            color: #000;
+            font-family: 'Jua', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            overflow: hidden;
+            /* allow vertical overflow so galleries can protrude top/bottom,
+               but prevent horizontal scrollbars */
+            overflow-x: hidden;
+            overflow-y: visible;
         }
         .scroll-container {
             position: relative;
             width: 100vw;
             height: 100vh;
-            overflow: hidden;
+            /* allow children to overflow vertically */
+            overflow: visible;
             display: flex;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            gap: 6vh;
+            box-sizing: border-box;
+            padding: 0;
         }
+
+        .track {
+            width: 100%;
+            /* clip horizontally but allow vertical overflow */
+            overflow-x: hidden;
+            overflow-y: visible;
+        }
+
         .gallery {
             display: flex;
             gap: 30px;
-            position: absolute;
+            position: relative;
             left: 0;
-            top: 50%;
-            transform: translateY(-50%);
+            top: 0;
+            transform: translateX(0);
+            will-change: transform;
         }
+
         .gallery img {
             width: 480px;
             height: 240px;
             object-fit: cover;
             border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            flex-shrink: 0;
         }
+
+        /* Profile ở giữa, đứng yên */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            max-width: 1100px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .avatar {
+            width: 300px;
+            height: 300px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #e6e6e6;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .profile-content h1 {
+            font-family: 'Jua', 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+            font-size: 40px;
+            margin: 0 0 8px 0;
+        }
+        .profile-content .bio {
+            margin: 0 0 18px 0;
+            max-width: 600px;
+            line-height: 1.3;
+        }
+    .contacts { list-style: none; padding: 0; margin: 0; }
+    .contacts li { margin: 10px 0; }
+    .contact-item { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+    .contact-item img { width: 28px; height: 28px; display: block; }
     </style>
 </head>
 <body>
     <div class="scroll-container">
-        <div class="gallery" id="gallery">
-            <img src="images/Apollo.jpg" alt="Apollo">
-            <img src="images/Arcaea_Background1.jpg" alt="Arcaea Background">
-            <img src="images/Blender_Mushroom.png" alt="Blender Mushroom">
-            <img src="images/Infalsus.jpg" alt="Infalsus">
-            <img src="images/Refiction-O.jpg" alt="Refiction-O">
-            <!-- Nhân đôi gallery để tạo hiệu ứng nối liền -->
-            <img src="images/Apollo.jpg" alt="Apollo">
-            <img src="images/Arcaea_Background1.jpg" alt="Arcaea Background">
-            <img src="images/Blender_Mushroom.png" alt="Blender Mushroom">
-            <img src="images/Infalsus.jpg" alt="Infalsus">
-            <img src="images/Refiction-O.jpg" alt="Refiction-O">
+        <!-- Top gallery: trượt sang trái -->
+        <div class="track">
+            <div class="gallery" id="gallery-top">
+                <img src="assets/images/Apollo.jpg" alt="Apollo">
+                <img src="assets/images/Arcaea_Background1.jpg" alt="Arcaea Background">
+                <img src="assets/images/Blender_Mushroom.png" alt="Blender Mushroom">
+                <img src="assets/images/Infalsus.jpg" alt="Infalsus">
+                <img src="assets/images/Refiction-O.jpg" alt="Refiction-O">
+                <!-- Nhân đôi bộ ảnh để nối liền -->
+                <img src="assets/images/Apollo.jpg" alt="Apollo">
+                <img src="assets/images/Arcaea_Background1.jpg" alt="Arcaea Background">
+                <img src="assets/images/Blender_Mushroom.png" alt="Blender Mushroom">
+                <img src="assets/images/Infalsus.jpg" alt="Infalsus">
+                <img src="assets/images/Refiction-O.jpg" alt="Refiction-O">
+            </div>
+        </div>
+
+        <!-- Profile đứng yên ở giữa -->
+        <section class="profile">
+        <div class="avatar" aria-hidden="true"><img src="assets/images/profile_picture.jpg" alt="Truong Minh Hieu"></div>
+            <div class="profile-content">
+                <h1>Truong Minh Hieu</h1>
+                <p class="bio">A student from University of Information and Technology - Vietnam National University. Love playing and listening to rhythm music game. Amateur front-end designer</p>
+                <ul class="contacts">
+                    <li class="contact-item"><img src="assets/icons/gmail.svg" alt="gmail"> <span>trghieu05@gmail.com</span></li>
+                    <li class="contact-item"><img src="assets/icons/github.svg" alt="github"> <span>trghieu05</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Bottom gallery: trượt sang phải -->
+        <div class="track">
+            <div class="gallery" id="gallery-bottom">
+                <img src="assets/images/Apollo.jpg" alt="Apollo">
+                <img src="assets/images/Arcaea_Background1.jpg" alt="Arcaea Background">
+                <img src="assets/images/Blender_Mushroom.png" alt="Blender Mushroom">
+                <img src="assets/images/Infalsus.jpg" alt="Infalsus">
+                <img src="assets/images/Refiction-O.jpg" alt="Refiction-O">
+                <!-- Nhân đôi bộ ảnh để nối liền -->
+                <img src="assets/images/Apollo.jpg" alt="Apollo">
+                <img src="assets/images/Arcaea_Background1.jpg" alt="Arcaea Background">
+                <img src="assets/images/Blender_Mushroom.png" alt="Blender Mushroom">
+                <img src="assets/images/Infalsus.jpg" alt="Infalsus">
+                <img src="assets/images/Refiction-O.jpg" alt="Refiction-O">
+            </div>
         </div>
     </div>
     <script>
-        const gallery = document.getElementById('gallery');
-        const container = document.querySelector('.scroll-container');
-        let galleryWidth = 0;
-        let singleGalleryWidth = 0;
-        let containerWidth = 0;
-        let x = 0;
-        const speed = 2; // px per frame
-        function updateWidths() {
-            // Tính chiều rộng của 1 gallery (5 ảnh)
+        // Two independent galleries: top moves left, bottom moves right.
+        const galleryTop = document.getElementById('gallery-top');
+        const galleryBottom = document.getElementById('gallery-bottom');
+
+        const GAP = 30; // px gap between images
+        const VISIBLE_COUNT = 5; // number of unique images per set
+        const SPEED = 1; // px per frame
+
+    let singleTopWidth = 0;
+    let singleBottomWidth = 0;
+    let xTop = 0;
+    let xBottom = 0; // will start at -singleBottomWidth so it moves right
+    // vertical offsets (positive = down, negative = up)
+    const Y_OFFSET_TOP = -120; // px, push top gallery up so it overflows top
+    const Y_OFFSET_BOTTOM = 120; // px, push bottom gallery down so it overflows bottom
+
+        function computeSingleWidth(gallery) {
             const imgs = gallery.querySelectorAll('img');
-            singleGalleryWidth = 0;
-            for (let i = 0; i < 5; i++) {
-                singleGalleryWidth += imgs[i].offsetWidth + 30; // 30px gap
+            let w = 0;
+            for (let i = 0; i < VISIBLE_COUNT; i++) {
+                w += imgs[i].offsetWidth + GAP;
             }
-            singleGalleryWidth -= 30; // bỏ gap cuối
-            galleryWidth = gallery.offsetWidth;
-            containerWidth = container.offsetWidth;
+            w -= GAP; // remove last gap
+            return w;
         }
+
+        function updateWidths() {
+            singleTopWidth = computeSingleWidth(galleryTop);
+            singleBottomWidth = computeSingleWidth(galleryBottom);
+            // initialize bottom offset if first time
+            if (xBottom === 0) xBottom = -singleBottomWidth;
+        }
+
+        window.addEventListener('resize', updateWidths);
+
+        // Ensure measurements happen after images have loaded
+        window.addEventListener('load', () => {
+            updateWidths();
+            animate();
+        });
+
+        // initial measurement (in case images cached)
+        updateWidths();
+
         function animate() {
-            x -= speed;
-            // Khi trượt hết 1 gallery, reset về đầu
-            if (-x >= singleGalleryWidth) {
-                x = 0;
-            }
-            gallery.style.left = x + 'px';
+            // top: move left
+            xTop -= SPEED;
+            if (-xTop >= singleTopWidth) xTop = 0;
+            galleryTop.style.transform = 'translateX(' + xTop + 'px) translateY(' + Y_OFFSET_TOP + 'px)';
+
+            // bottom: move right
+            xBottom += SPEED;
+            if (xBottom >= 0) xBottom = -singleBottomWidth;
+            galleryBottom.style.transform = 'translateX(' + xBottom + 'px) translateY(' + Y_OFFSET_BOTTOM + 'px)';
+
             requestAnimationFrame(animate);
         }
-        window.addEventListener('resize', updateWidths);
-        updateWidths();
-        animate();
     </script>
 </body>
+</html>
 </html>
